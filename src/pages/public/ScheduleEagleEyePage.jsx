@@ -50,13 +50,6 @@ export default function ScheduleEagleEyePage() {
       animate={{ opacity: 1, y: 0 }}
       className="px-4 py-6 space-y-6"
     >
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">{t.schedule.title}</h1>
-          <p className="text-sm text-text-secondary">{t.schedule.subtitle}</p>
-        </div>
-      </div>
-
       <ScheduleEagleEyeView teamsOverride={teams} matchesOverride={matches} />
     </motion.div>
   )

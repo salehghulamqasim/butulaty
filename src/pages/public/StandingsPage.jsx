@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
+import { Share2 } from 'lucide-react'
 import StandingsTable from '../../components/common/StandingsTable'
 import LoadingState from '../../components/common/LoadingState'
 import ErrorState from '../../components/common/ErrorState'
@@ -7,6 +8,7 @@ import EmptyState from '../../components/common/EmptyState'
 import { useTeamsQuery, useMatchesQuery } from '../../hooks/useQueries'
 import { calculateStandings } from '../../utils/standings'
 import { useTranslation } from '../../hooks/useTranslation'
+import { haptic } from '../../hooks/useHaptics'
 
 const GROUPS = ['A', 'B', 'C']
 
@@ -46,7 +48,31 @@ export default function StandingsPage() {
 
   return (
     <div className="px-4 py-6 space-y-6">
-      <h1 className="text-2xl font-bold text-center mb-6">{t.standings.title}</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold">{t.standings.title}</h1>
+        <motion.button
+          onClick={async () => {
+            haptic.light()
+            try {
+              await navigator.share({
+                title: document.title,
+                text: isAr ? 'ترتيب بطولة نخبة النجوم' : 'Nkhbat Alnujoom Standings',
+                url: window.location.href,
+              })
+            } catch {
+              try {
+                await navigator.clipboard.writeText(window.location.href)
+              } catch {}
+            }
+          }}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.92 }}
+          className="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-medium text-zinc-300 hover:bg-zinc-700 transition-all flex items-center gap-1.5 shrink-0"
+        >
+          <Share2 size={14} />
+          {lang === 'ar' ? 'مشاركة' : 'Share'}
+        </motion.button>
+      </div>
 
       <div className="flex bg-bg-surface rounded-xl p-1 mb-6 relative z-0">
         {GROUPS.map((group) => (

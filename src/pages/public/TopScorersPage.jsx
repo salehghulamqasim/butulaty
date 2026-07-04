@@ -74,7 +74,7 @@ export default function TopScorersPage() {
                   </div>
                 </div>
                 <div
-                  className={`w-full ${heights[rank]} bg-gradient-to-t from-bg-surface ${isFirst ? 'to-accent/20 border-t-2 border-accent shadow-[0_0_20px_rgba(212,175,55,0.2)]' : rank === 2 ? 'to-slate-400/20 border-t border-slate-400/40' : 'to-amber-600/20 border-t border-amber-600/40'} rounded-t-xl flex flex-col items-center justify-end pb-3`}
+                  className={`w-full ${heights[rank]} bg-bg-surface ${isFirst ? 'border-t-2 border-accent' : rank === 2 ? 'border-t border-slate-400/30' : 'border-t border-amber-600/30'} rounded-t-xl flex flex-col items-center justify-end pb-3`}
                 >
                   <span className={`${isFirst ? 'text-sm' : 'text-xs'} font-bold text-center px-1 line-clamp-1`}>{scorer.name}</span>
                   <span className={`${isFirst ? 'text-xl' : 'text-lg'} font-bold text-accent`}>{scorer.goals}</span>

@@ -2,8 +2,7 @@ import { useEffect, useRef, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { motion } from 'framer-motion'
-import { ChevronLeft, Settings, Sun, Moon } from 'lucide-react'
-import { haptic } from '../../hooks/useHaptics'
+import { ChevronLeft, MoreHorizontal } from 'lucide-react'
 import StatCard from '../../components/common/StatCard'
 import MatchRow from '../../components/common/MatchRow'
 import DarkCard from '../../components/common/DarkCard'
@@ -21,10 +20,8 @@ import { useTranslation } from '../../hooks/useTranslation'
 
 export default function HomePage() {
   const navigate = useNavigate()
-  const { theme, toggleTheme } = useAppStore()
   const { t, lang } = useTranslation()
-
-  const { language, toggleLanguage } = useAppStore()
+  const { language } = useAppStore()
 
   const isRtl = lang === 'ar'
   const containerRef = useRef(null)
@@ -99,33 +96,8 @@ export default function HomePage() {
           className="pointer-events-auto w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-black/60 border border-accent/30 text-accent hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 backdrop-blur-sm"
           aria-label={language === 'ar' ? 'الإعدادات' : 'Settings'}
         >
-          <Settings size={18} strokeWidth={1.75} />
+          <MoreHorizontal size={20} strokeWidth={1.75} />
         </Link>
-
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <button
-            type="button"
-            onClick={() => {
-              haptic.medium()
-              toggleTheme()
-            }}
-            className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-black/60 border border-accent/30 text-accent hover:bg-accent/20 hover:border-accent/60 transition-all duration-200 backdrop-blur-sm"
-            aria-label={language === 'ar' ? 'تبديل المظهر' : 'Toggle theme'}
-          >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              haptic.medium()
-              toggleLanguage()
-            }}
-            className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-black/60 border border-accent/30 text-xs font-bold text-accent hover:bg-accent hover:text-black transition-all duration-200 backdrop-blur-sm"
-          >
-            {language === 'ar' ? 'EN' : 'AR'}
-          </button>
-        </div>
       </div>
 
       {/* Premium Hero Section - Fullscreen */}
@@ -142,7 +114,7 @@ export default function HomePage() {
         <div className={`absolute inset-0 z-10 ${isRtl ? 'bg-gradient-to-l from-bg-primary/95 via-bg-primary/70 to-transparent' : 'bg-gradient-to-r from-bg-primary/95 via-bg-primary/70 to-transparent'}`} />
 
         {/* Hero Text Content */}
-        <div className={`absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-8 md:px-12 ${isRtl ? 'items-start pr-8 sm:pr-12' : 'items-start pl-8 sm:pl-12'}`}>
+        <div className={`absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-6 ${isRtl ? 'items-start pr-6 sm:pr-8' : 'items-start pl-6 sm:pl-8'}`}>
           <div className={`flex flex-col gap-3 sm:gap-4 max-w-lg ${isRtl ? 'items-start text-right' : 'items-start text-left'}`}>
             {/* Subtitle badge */}
             <span className="hero-content opacity-100 text-accent-light text-xs sm:text-sm font-bold uppercase tracking-widest bg-accent/10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-accent/20 whitespace-nowrap">

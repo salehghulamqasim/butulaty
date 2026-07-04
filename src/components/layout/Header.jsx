@@ -1,5 +1,5 @@
 import { useLocation, useNavigate, Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Settings } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 import { useAppStore } from '../../stores/useAppStore'
 import { haptic } from '../../hooks/useHaptics'
 
@@ -28,7 +28,7 @@ export default function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const navType = useNavigationType()
-  const { language, toggleLanguage } = useAppStore()
+  const { language } = useAppStore()
 
   const isHome = pathname === '/'
   const mainTabs = ['/', '/matches', '/standings', '/teams']
@@ -66,7 +66,7 @@ export default function Header() {
           className="w-9 h-9 flex items-center justify-center rounded-xl bg-bg-surface border border-border text-text-secondary hover:bg-accent/10 hover:text-accent hover:border-accent/30 transition-all duration-200"
           aria-label={language === 'ar' ? 'الإعدادات' : 'Settings'}
         >
-          <Settings size={18} strokeWidth={1.75} />
+          <MoreHorizontal size={18} strokeWidth={1.75} />
         </Link>
       )}
 
@@ -74,17 +74,6 @@ export default function Header() {
       <h1 className="text-base font-bold text-text-primary tracking-wide">
         {isHome ? '' : getPageTitle(pathname, language)}
       </h1>
-
-      {/* Right Side: Language Toggle */}
-      <button
-        onClick={() => {
-          haptic.medium()
-          toggleLanguage()
-        }}
-        className="w-9 h-9 flex items-center justify-center rounded-xl border border-accent/20 bg-bg-surface text-xs font-bold text-accent hover:bg-accent hover:text-black transition-colors"
-      >
-        {language === 'ar' ? 'EN' : 'AR'}
-      </button>
     </header>
   )
 }

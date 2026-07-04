@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Compass, Star } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -9,6 +9,19 @@ export default function QuickAccessFAB() {
   const [isOpen, setIsOpen] = useState(false)
   const { language } = useAppStore()
   const isAr = language === 'ar'
+  const fabRef = useRef(null)
+
+  // Close on click outside
+  useEffect(() => {
+    if (!isOpen) return
+    const handleClickOutside = (e) => {
+      if (fabRef.current && !fabRef.current.contains(e.target)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [isOpen])
 
   const actions = [
     { icon: Compass, labelAr: 'جدول', labelEn: 'Schedule', path: '/schedule' },
@@ -26,7 +39,7 @@ export default function QuickAccessFAB() {
   }
 
   return (
-    <div className="fixed bottom-20 end-4 z-50 flex flex-col items-end gap-2">
+    <div ref={fabRef} className="fixed bottom-20 end-4 z-50 flex flex-col items-end gap-2">
       <AnimatePresence>
         {isOpen && (
           <motion.div

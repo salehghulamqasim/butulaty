@@ -274,14 +274,16 @@ export default function ScheduleEagleEyeView({
           {isAr ? 'نظرة النسر' : 'Eagle-Eye View'}
         </h1>
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
             onClick={handleShare}
             disabled={capturing}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.92 }}
             className="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-xl text-xs font-medium text-zinc-300 hover:bg-zinc-700 transition-all flex items-center gap-1.5"
           >
             <Share2 size={14} />
             {isAr ? 'مشاركة' : 'Share'}
-          </button>
+          </motion.button>
           <div className="relative">
             <button
               onClick={() => setShowDownloadMenu(!showDownloadMenu)}
