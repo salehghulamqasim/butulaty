@@ -9,6 +9,7 @@ import ErrorState from '../../components/common/ErrorState'
 import EmptyState from '../../components/common/EmptyState'
 import { useTeamsQuery } from '../../hooks/useQueries'
 import { useTranslation } from '../../hooks/useTranslation'
+import { haptic } from '../../hooks/useHaptics'
 
 export default function TeamsPage() {
   const { t, lang } = useTranslation()

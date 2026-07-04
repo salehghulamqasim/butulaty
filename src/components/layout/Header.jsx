@@ -1,4 +1,4 @@
-import { useLocation, useNavigate, Link } from 'react-router-dom'
+import { useLocation, useNavigate, Link, useNavigationType } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
 import { useAppStore } from '../../stores/useAppStore'
 import { haptic } from '../../hooks/useHaptics'

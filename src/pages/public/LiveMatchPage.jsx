@@ -10,6 +10,7 @@ import { useTeamsQuery, useMatchesQuery } from '../../hooks/useQueries'
 import { useLiveMatch } from '../../hooks/useLiveMatch'
 import { enrichMatch, formatMatchDate, getMatchDisplayStatus } from '../../utils/matchHelpers'
 import { useTranslation } from '../../hooks/useTranslation'
+import { haptic } from '../../hooks/useHaptics'
 
 export default function LiveMatchPage() {
   const { t, lang } = useTranslation()
